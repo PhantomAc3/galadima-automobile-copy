@@ -375,6 +375,7 @@ footer p{font-size:.94rem}
 .brand-intro.revealed .bi-ribbons-wrap{opacity:.48}
 
 /* Part B: official logo stays completely static; only its wrapper fades */
+.bi-logo-exit{position:absolute;inset:0;pointer-events:none;will-change:opacity,transform}
 .bi-logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   opacity:0;transform:translateY(16px);transition:opacity 1.8s ease,transform 1.8s cubic-bezier(.22,.7,.25,1)}
 .brand-intro.revealed .bi-logo{opacity:1;transform:none}
@@ -411,8 +412,8 @@ body.bi-active .wa-float{opacity:0;pointer-events:none;transition:opacity .4s ea
 
 /* The intro dissolves upward; the hero rises and fades in behind it as you scroll. */
 .intro-page .hero .container{
-  transform:translateY(calc((1 - var(--intro-t,1)) * 30px));
-  opacity:calc(.15 + .85 * var(--intro-t,1));
+  transform:translateY(calc((1 - var(--intro-t,1)) * 44px));
+  opacity:var(--intro-t,1);
 }
 @media (prefers-reduced-motion: reduce){
   .intro-page .hero .container{transform:none;opacity:1}

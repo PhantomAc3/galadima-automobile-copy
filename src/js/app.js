@@ -717,18 +717,38 @@ function initBrandIntro() {
   if (!intro) return;
   var skip = intro.querySelector(".bi-skip");
   var hint = intro.querySelector(".bi-hint");
+  var fx = intro.querySelector(".bi-fx");
+  var logoExit = document.getElementById("biLogoExit");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) intro.classList.add("revealed");
   else setTimeout(function () { intro.classList.add("revealed"); }, 3200);
 
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function smooth(v) { return v * v * (3 - 2 * v); }
+  function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+  function scrubDistance() {
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.max(1, Math.min(window.innerHeight * 0.8, maxScroll));
+  }
+
   function update() {
-    var D = Math.max(1, window.innerHeight * 0.8);
+    var D = scrubDistance();
     var t = clamp(window.scrollY / D, 0, 1);
-    var e = t * t * (3 - 2 * t);
-    intro.style.opacity = String(1 - e);
-    intro.style.transform = "translateY(" + (-10 * e) + "%)";
-    document.documentElement.style.setProperty("--intro-t", String(e));
+    /* Staged exit: 1) emblem, logo and ribbon film lift away upward,
+       2) a plain black beat, 3) the hero rises in to its resting place. */
+    var exit = smooth(seg(t, 0, .55));
+    var dark = smooth(seg(t, .55, .72));
+    var hero = smooth(seg(t, .7, 1));
+    if (fx) {
+      fx.style.opacity = String(1 - exit);
+      fx.style.transform = "translateY(" + (-14 * exit) + "%)";
+    }
+    if (logoExit) {
+      logoExit.style.opacity = String(1 - exit);
+      logoExit.style.transform = "translateY(" + (-18 * exit) + "%)";
+    }
+    intro.style.opacity = String(1 - dark);
+    document.documentElement.style.setProperty("--intro-t", String(hero));
     if (hint) hint.style.opacity = String(1 - clamp(t * 3, 0, 1));
     if (skip) {
       skip.style.opacity = String(1 - clamp(t * 2, 0, 1));
@@ -741,7 +761,7 @@ function initBrandIntro() {
   window.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
   window.addEventListener("resize", update);
   if (skip) skip.addEventListener("click", function () {
-    window.scrollTo({ top: window.innerHeight * 0.85, behavior: "smooth" });
+    window.scrollTo({ top: scrubDistance(), behavior: "smooth" });
   });
   update();
 }
