@@ -102,24 +102,8 @@ header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);ba
 .hero-proof div{font-size:.88rem;color:#B9B9C2}
 .hero-proof strong{display:block;font-size:1.28rem;color:#fff;font-family:var(--serif)}
 
-/* Homepage masthead: large centred logo that shrinks back into the navbar on scroll.
-   overflow-anchor:none stops the browser adjusting scroll position as the header
-   changes height (that adjustment was what made the logo flicker). */
-html,body.home-shrink{overflow-anchor:none}
-body.home-shrink header.site .nav{flex-direction:column;align-items:center;padding:1rem 0 .6rem;transition:padding .3s ease}
-body.home-shrink header.site .logo img{height:120px;max-width:270px;transition:height .3s ease,max-width .3s ease}
-body.home-shrink header.site .nav>nav{width:100%}
-body.home-shrink header.site .menu{justify-content:center}
-body.home-shrink header.site .menu-toggle{position:absolute;right:0;top:.8rem}
-body.home-shrink.scrolled header.site .nav{flex-direction:row;justify-content:space-between;padding:.45rem 0}
-body.home-shrink.scrolled header.site .logo img{height:52px;max-width:200px}
-body.home-shrink.scrolled header.site .nav>nav{width:auto}
-body.home-shrink.scrolled header.site .menu{justify-content:flex-end}
-body.home-shrink.scrolled header.site .menu-toggle{position:static}
-@media(max-width:620px){
-  body.home-shrink header.site .logo img{height:92px;max-width:220px}
-  body.home-shrink.scrolled header.site .logo img{height:46px;max-width:170px}
-}
+/* Homepage masthead removed: the header is now the standard bar
+   (logo left, navigation / menu button right on every page). */
 
 /* Vehicle-type dropdown in the navigation */
 .has-sub{position:relative}
@@ -396,7 +380,7 @@ footer p{font-size:.94rem}
 .brand-intro.revealed .bi-logo{opacity:1;transform:none}
 .bi-logo img{height:min(30vh,230px);width:auto}
 .bi-tagline{margin:1.7rem 0 0;font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;color:#cfd0d6;
-  text-align:center;padding:0 1rem;opacity:0;transition:opacity 1.4s ease .9s}
+  text-align:center;padding:0 1rem;line-height:1.9;text-wrap:balance;opacity:0;transition:opacity 1.4s ease .9s}
 .brand-intro.revealed .bi-tagline{opacity:1}
 .bi-tagline::before,.bi-tagline::after{content:"";display:inline-block;vertical-align:middle;width:46px;height:1px;margin:0 1rem;background:linear-gradient(90deg,transparent,#8b8d95)}
 .bi-tagline::after{background:linear-gradient(90deg,#8b8d95,transparent)}
@@ -413,12 +397,23 @@ body.bi-active .wa-float{opacity:0;pointer-events:none;transition:opacity .4s ea
 
 @media (max-width:620px){
   .bi-logo img{height:min(26vh,180px)}
-  .bi-tagline{font-size:.68rem;letter-spacing:.24em}
-  .bi-tagline::before,.bi-tagline::after{width:22px;margin:0 .6rem}
+  /* keep the tagline tidy when it wraps on narrow screens:
+     no inline rules, tighter spacing, balanced lines */
+  .bi-tagline{font-size:.66rem;letter-spacing:.2em;line-height:2.1;max-width:19rem;margin-inline:auto}
+  .bi-tagline::before,.bi-tagline::after{display:none}
 }
 @media (prefers-reduced-motion: reduce){
   .bi-drift-a,.bi-drift-b,.bi-red,.bi-flares,.bi-glint,.bi-hint{animation:none !important}
   .bi-logo{opacity:1 !important;transform:none !important;transition:none !important}
   .bi-tagline{opacity:1 !important;transition:none !important}
   .bi-ribbons-wrap{opacity:.5 !important}
+}
+
+/* The intro dissolves upward; the hero rises and fades in behind it as you scroll. */
+.intro-page .hero .container{
+  transform:translateY(calc((1 - var(--intro-t,1)) * 30px));
+  opacity:calc(.15 + .85 * var(--intro-t,1));
+}
+@media (prefers-reduced-motion: reduce){
+  .intro-page .hero .container{transform:none;opacity:1}
 }

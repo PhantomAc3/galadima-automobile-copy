@@ -684,25 +684,6 @@ function initHeroSearch() {
   });
 }
 
-/* ---------- Homepage shrink-on-scroll masthead ----------
-   Hysteresis (shrink past 180px, expand below 50px) + rAF
-   throttling prevents the logo flickering around a threshold. */
-function initShrinkLogo() {
-  if (!document.body.classList.contains("home-shrink")) return;
-  var shrunk = false, ticking = false;
-  function update() {
-    ticking = false;
-    var y = window.scrollY;
-    if (!shrunk && y > 180) shrunk = true;
-    else if (shrunk && y < 50) shrunk = false;
-    document.body.classList.toggle("scrolled", shrunk);
-  }
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  update();
-}
-
 /* ---------- Counters ---------- */
 function initCounters() {
   var counters = document.querySelectorAll("[data-count]");
@@ -727,9 +708,10 @@ function initCounters() {
   counters.forEach(function (c) { io.observe(c); });
 }
 
-/* Homepage brand intro: cinematic ribbon loop, then the official logo.
-   The overlay never blocks the page - scrolling dissolves it, and the
-   page stays fully usable underneath. */
+/* ---------- Homepage brand intro ----------
+   The ribbon loop runs in CSS; here we only scrub the dismissal with
+   scroll (fully reversible) and hand the reveal progress to CSS so the
+   hero can rise in behind the fading intro. */
 function initBrandIntro() {
   var intro = document.getElementById("brandIntro");
   if (!intro) return;
@@ -743,8 +725,10 @@ function initBrandIntro() {
   function update() {
     var D = Math.max(1, window.innerHeight * 0.8);
     var t = clamp(window.scrollY / D, 0, 1);
-    intro.style.opacity = String(1 - t);
-    intro.style.transform = "translateY(" + (-6 * t) + "%)";
+    var e = t * t * (3 - 2 * t);
+    intro.style.opacity = String(1 - e);
+    intro.style.transform = "translateY(" + (-10 * e) + "%)";
+    document.documentElement.style.setProperty("--intro-t", String(e));
     if (hint) hint.style.opacity = String(1 - clamp(t * 3, 0, 1));
     if (skip) {
       skip.style.opacity = String(1 - clamp(t * 2, 0, 1));
@@ -765,7 +749,6 @@ function initBrandIntro() {
 document.addEventListener("DOMContentLoaded", function () {
   initConfigLinks();
   initMenu();
-  initShrinkLogo();
   initBrandIntro();
   renderFeatured();
   renderEV();
