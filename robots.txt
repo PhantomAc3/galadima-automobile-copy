@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://phantomac3.github.io/galadima-automobile-copy/sitemap.xml
