@@ -362,3 +362,63 @@ footer p{font-size:.94rem}
   .wa-float{font-size:.88rem;padding:.75rem 1rem}
   footer{padding-bottom:5.5rem}
 }
+
+/* ============================================================
+   HOMEPAGE BRAND INTRO (index.html only)
+   Cinematic silver/red ribbon loop, then the official logo.
+   Decorative overlay: pointer-events stay on the page below;
+   scrolling dissolves it. No audio, no video bytes.
+   ============================================================ */
+.brand-intro{position:fixed;inset:0;z-index:90;pointer-events:none;background:#050506;overflow:hidden;will-change:opacity,transform}
+.brand-intro .bi-fx{position:absolute;inset:0}
+.brand-intro .bi-ribbons{position:absolute;inset:0;width:100%;height:100%;display:block}
+.brand-intro .bi-vignette{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 62% 34%,transparent 38%,rgba(5,5,6,.55) 78%,rgba(5,5,6,.92) 100%),
+  linear-gradient(180deg,rgba(5,5,6,.45) 0%,transparent 22%,transparent 70%,rgba(5,5,6,.75) 100%)}
+
+/* Part A: seamless ribbon loops - every keyframe closes on its start */
+.bi-drift-a{animation:biDriftA 8s ease-in-out infinite}
+@keyframes biDriftA{0%,100%{transform:translate(0,0)}50%{transform:translate(-16px,12px)}}
+.bi-drift-b{animation:biDriftB 8s ease-in-out infinite}
+@keyframes biDriftB{0%,100%{transform:translate(0,0)}50%{transform:translate(12px,-9px)}}
+.bi-red{animation:biRedPulse 6.5s ease-in-out infinite}
+@keyframes biRedPulse{0%,100%{opacity:.8;transform:translate(0,0)}50%{opacity:1;transform:translate(-8px,5px)}}
+.bi-flares{animation:biFlarePulse 5.5s ease-in-out infinite}
+@keyframes biFlarePulse{0%,100%{opacity:.5}50%{opacity:1}}
+.bi-glint{animation:biGlint 8s linear infinite}
+@keyframes biGlint{to{stroke-dashoffset:-480}}
+.bi-ribbons-wrap{transition:opacity 2.2s ease}
+.brand-intro.revealed .bi-ribbons-wrap{opacity:.48}
+
+/* Part B: official logo stays completely static; only its wrapper fades */
+.bi-logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;transform:translateY(16px);transition:opacity 1.8s ease,transform 1.8s cubic-bezier(.22,.7,.25,1)}
+.brand-intro.revealed .bi-logo{opacity:1;transform:none}
+.bi-logo img{height:min(30vh,230px);width:auto}
+.bi-tagline{margin:1.7rem 0 0;font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;color:#cfd0d6;
+  text-align:center;padding:0 1rem;opacity:0;transition:opacity 1.4s ease .9s}
+.brand-intro.revealed .bi-tagline{opacity:1}
+.bi-tagline::before,.bi-tagline::after{content:"";display:inline-block;vertical-align:middle;width:46px;height:1px;margin:0 1rem;background:linear-gradient(90deg,transparent,#8b8d95)}
+.bi-tagline::after{background:linear-gradient(90deg,#8b8d95,transparent)}
+
+.bi-hint{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.45rem;
+  color:#b9b9c2;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;animation:biBob 2.4s ease-in-out infinite}
+@keyframes biBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+.bi-skip{position:absolute;right:18px;bottom:18px;pointer-events:auto;border:1px solid rgba(255,255,255,.25);border-radius:999px;
+  padding:.5rem .95rem;background:rgba(255,255,255,.04);color:#d9d9de;font:600 .74rem system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.bi-skip:hover{border-color:rgba(255,255,255,.55)}
+/* The floating WhatsApp button sits in the same corner as the intro controls */
+body.bi-active .wa-float{opacity:0;pointer-events:none;transition:opacity .4s ease}
+
+@media (max-width:620px){
+  .bi-logo img{height:min(26vh,180px)}
+  .bi-tagline{font-size:.68rem;letter-spacing:.24em}
+  .bi-tagline::before,.bi-tagline::after{width:22px;margin:0 .6rem}
+}
+@media (prefers-reduced-motion: reduce){
+  .bi-drift-a,.bi-drift-b,.bi-red,.bi-flares,.bi-glint,.bi-hint{animation:none !important}
+  .bi-logo{opacity:1 !important;transform:none !important;transition:none !important}
+  .bi-tagline{opacity:1 !important;transition:none !important}
+  .bi-ribbons-wrap{opacity:.5 !important}
+}

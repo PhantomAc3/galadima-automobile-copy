@@ -727,10 +727,46 @@ function initCounters() {
   counters.forEach(function (c) { io.observe(c); });
 }
 
+/* Homepage brand intro: cinematic ribbon loop, then the official logo.
+   The overlay never blocks the page - scrolling dissolves it, and the
+   page stays fully usable underneath. */
+function initBrandIntro() {
+  var intro = document.getElementById("brandIntro");
+  if (!intro) return;
+  var skip = intro.querySelector(".bi-skip");
+  var hint = intro.querySelector(".bi-hint");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) intro.classList.add("revealed");
+  else setTimeout(function () { intro.classList.add("revealed"); }, 3200);
+
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function update() {
+    var D = Math.max(1, window.innerHeight * 0.8);
+    var t = clamp(window.scrollY / D, 0, 1);
+    intro.style.opacity = String(1 - t);
+    intro.style.transform = "translateY(" + (-6 * t) + "%)";
+    if (hint) hint.style.opacity = String(1 - clamp(t * 3, 0, 1));
+    if (skip) {
+      skip.style.opacity = String(1 - clamp(t * 2, 0, 1));
+      skip.style.pointerEvents = t >= 1 ? "none" : "auto";
+    }
+    intro.style.visibility = t >= 1 ? "hidden" : "visible";
+    document.body.classList.toggle("bi-active", t < 1);
+  }
+
+  window.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener("resize", update);
+  if (skip) skip.addEventListener("click", function () {
+    window.scrollTo({ top: window.innerHeight * 0.85, behavior: "smooth" });
+  });
+  update();
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   initConfigLinks();
   initMenu();
   initShrinkLogo();
+  initBrandIntro();
   renderFeatured();
   renderEV();
   renderTypes();
