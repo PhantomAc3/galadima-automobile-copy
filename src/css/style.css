@@ -354,7 +354,7 @@ footer p{font-size:.94rem}
    Decorative overlay: pointer-events stay on the page below;
    scrolling dissolves it. No audio, no video bytes.
    ============================================================ */
-.brand-intro{position:fixed;inset:0;z-index:90;pointer-events:none;background:#050506;overflow:hidden;will-change:opacity,transform}
+.brand-intro{position:fixed;inset:0;z-index:90;pointer-events:none;background:#050506;overflow:hidden}
 /* Scroll runway for the intro sequence: the hero is pinned for 1.5 page
    lengths while the intro plays over it, then the page scrolls normally.
    The dark beat therefore reveals the Porsche itself, not a blank stage. */
@@ -420,6 +420,9 @@ body.bi-active .wa-float{opacity:0;pointer-events:none;transition:opacity .4s ea
 @media (max-width:900px){
   .bi-track{height:55vh;height:55svh}
   body.bi-active{overscroll-behavior-y:contain}
+  /* The header bar is 97% opaque, so the blur is invisible here but costs
+     a repaint on every scroll frame on mobile GPUs. Use a flat bar instead. */
+  header.site{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 
 /* The intro dissolves upward; the hero rises and fades in behind it as you scroll. */
