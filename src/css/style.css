@@ -314,13 +314,14 @@ footer p{font-size:.94rem}
   .finder form{grid-template-columns:1fr 1fr}
 }
 @media(max-width:900px){
+  .nav{gap:0}
   .grid{grid-template-columns:repeat(2,1fr)}
   .split,.detail-grid,.about-hero{grid-template-columns:1fr}
   .split>img,.split .split-img{height:auto;aspect-ratio:16/10}
   .service-cards,.steps,.vmv{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
   .panel-sticky{position:static}
-  .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center;margin-left:auto}
   .menu{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:.2rem;padding:1rem 5% 1.4rem;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
   .menu.open{display:flex}
   .menu li{width:100%}

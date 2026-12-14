@@ -76,7 +76,7 @@ function carCard(c) {
       '<p class="card-ref" style="margin:.5rem 0 0">Ref: ' + esc(c.ref || "") + '</p>' +
       '<div class="card-actions">' +
         '<a class="btn btn-dark btn-sm" href="car-details.html?id=' + c.id + '">View details</a>' +
-        '<a class="btn btn-wa btn-sm" href="' + esc(waLink(waMsg)) + '" target="_blank" rel="noopener noreferrer" aria-label="Enquire about ' + esc(carTitle(c)) + ' on WhatsApp">Enquire on WhatsApp</a>' +
+        '<a class="btn btn-wa btn-sm" href="' + esc(waLink(waMsg)) + '" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about ' + esc(carTitle(c)) + '">Enquire on WhatsApp</a>' +
       '</div>' +
     '</div></article>';
 }
