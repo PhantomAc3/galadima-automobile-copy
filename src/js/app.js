@@ -733,6 +733,21 @@ function initBrandIntro() {
     return Math.max(1, Math.min(want, maxScroll));
   }
 
+  /* The hero write-up reveal is time-smoothed so it always plays, even when a
+     fast touch fling skips straight over the reveal band of the scrub. */
+  var heroShown = 0, heroTarget = 0, heroRaf = null;
+  function heroTick() {
+    heroRaf = null;
+    heroShown += (heroTarget - heroShown) * (reduced ? 1 : 0.16);
+    if (Math.abs(heroTarget - heroShown) < 0.003) heroShown = heroTarget;
+    document.documentElement.style.setProperty("--intro-t", String(heroShown));
+    if (heroShown !== heroTarget) heroRaf = window.requestAnimationFrame(heroTick);
+  }
+  function queueReveal(v) {
+    heroTarget = v;
+    if (heroRaf === null) heroRaf = window.requestAnimationFrame(heroTick);
+  }
+
   function update() {
     var D = scrubDistance();
     var t = clamp(window.scrollY / D, 0, 1);
@@ -752,7 +767,7 @@ function initBrandIntro() {
       logoExit.style.transform = "translateY(" + (-18 * exit) + "%)";
     }
     intro.style.opacity = String(1 - dark);
-    document.documentElement.style.setProperty("--intro-t", String(hero));
+    queueReveal(hero);
     if (hint) hint.style.opacity = String(1 - clamp(t * 3, 0, 1));
     if (skip) {
       skip.style.opacity = String(1 - clamp(t * 2, 0, 1));
