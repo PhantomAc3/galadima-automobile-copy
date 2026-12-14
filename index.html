@@ -30,65 +30,16 @@
      Decorative overlay - never blocks scroll or clicks; scrolling dissolves it. -->
 <div class="brand-intro" id="brandIntro">
   <div class="bi-fx" aria-hidden="true">
-    <svg class="bi-ribbons" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" focusable="false">
-      <defs>
-        <linearGradient id="bi-mask" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#000"/>
-          <stop offset=".07" stop-color="#777"/>
-          <stop offset=".2" stop-color="#fff"/>
-          <stop offset=".78" stop-color="#fff"/>
-          <stop offset="1" stop-color="#000"/>
-        </linearGradient>
-        <mask id="bi-edge"><rect x="0" y="0" width="1440" height="810" fill="url(#bi-mask)"/></mask>
-        <linearGradient id="bi-silver" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="1440" y2="760">
-          <stop offset="0" stop-color="#0e0f11"/><stop offset=".16" stop-color="#565b62"/><stop offset=".3" stop-color="#e9edf2"/><stop offset=".42" stop-color="#9aa1a9"/><stop offset=".55" stop-color="#2a2d31"/><stop offset=".7" stop-color="#c8ced6"/><stop offset=".84" stop-color="#3a3e44"/><stop offset="1" stop-color="#0b0c0e"/>
-        </linearGradient>
-        <linearGradient id="bi-silver2" gradientUnits="userSpaceOnUse" x1="0" y1="160" x2="1440" y2="720">
-          <stop offset="0" stop-color="#14161a"/><stop offset=".22" stop-color="#8f959d"/><stop offset=".34" stop-color="#eef1f4"/><stop offset=".5" stop-color="#7f858d"/><stop offset=".64" stop-color="#1b1d21"/><stop offset=".8" stop-color="#aeb5bd"/><stop offset="1" stop-color="#101114"/>
-        </linearGradient>
-        <linearGradient id="bi-red" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="1440" y2="700">
-          <stop offset="0" stop-color="#ff0014" stop-opacity="0"/><stop offset=".1" stop-color="#4a040c"/><stop offset=".26" stop-color="#d81225"/><stop offset=".38" stop-color="#ff3b4a"/><stop offset=".5" stop-color="#ff8d97"/><stop offset=".62" stop-color="#e01426"/><stop offset=".8" stop-color="#55050d"/><stop offset="1" stop-color="#55050d" stop-opacity="0"/>
-        </linearGradient>
-        <radialGradient id="bi-flare"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-        <filter id="bi-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
-        <filter id="bi-mid" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-        <filter id="bi-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
-        <filter id="bi-thin" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.2"/></filter>
-      </defs>
-      <g mask="url(#bi-edge)">
-        <g class="bi-ribbons-wrap">
-          <g class="bi-drift-a" filter="url(#bi-soft)" opacity=".8">
-            <path d="M -160 430 C 150 190, 390 20, 660 55 C 930 90, 1190 370, 1560 880" fill="none" stroke="#23262b" stroke-width="150" opacity=".35"/>
-            <path d="M -160 430 C 150 190, 390 20, 660 55 C 930 90, 1190 370, 1560 880" fill="none" stroke="url(#bi-silver)" stroke-width="104" opacity=".55"/>
-            <path d="M -160 700 C 180 520, 470 470, 760 560 C 1050 650, 1280 760, 1560 700" fill="none" stroke="url(#bi-silver)" stroke-width="70" opacity=".28"/>
-          </g>
-          <g class="bi-drift-b">
-            <path d="M -160 430 C 150 190, 390 20, 660 55 C 930 90, 1190 370, 1560 880" fill="none" stroke="url(#bi-silver)" stroke-width="72" opacity=".9"/>
-            <path d="M -160 430 C 150 190, 390 20, 660 55 C 930 90, 1190 370, 1560 880" fill="none" stroke="#0c0d0f" stroke-width="34" opacity=".9"/>
-            <path d="M -160 430 C 150 190, 390 20, 660 55 C 930 90, 1190 370, 1560 880" fill="none" stroke="url(#bi-silver2)" stroke-width="24" opacity=".9"/>
-            <path d="M -160 425 C 150 185, 390 15, 660 50 C 930 85, 1190 365, 1560 875" fill="none" stroke="#e8ecf1" stroke-width="7" opacity=".8" filter="url(#bi-thin)"/>
-            <path d="M -160 425 C 150 185, 390 15, 660 50 C 930 85, 1190 365, 1560 875" fill="none" stroke="#ffffff" stroke-width="2" opacity=".5"/>
-            <path d="M -160 485 C 150 245, 390 75, 660 110 C 930 145, 1190 425, 1560 935" fill="none" stroke="#dfe5ea" stroke-width="3" opacity=".35" filter="url(#bi-thin)"/>
-            <path d="M -160 515 C 150 275, 390 105, 660 140 C 930 175, 1190 455, 1560 965" fill="none" stroke="#c7cdd4" stroke-width="2" opacity=".3"/>
-            <path d="M -160 700 C 180 520, 470 470, 760 560 C 1050 650, 1280 760, 1560 700" fill="none" stroke="#b9c0c8" stroke-width="18" opacity=".22" filter="url(#bi-mid)"/>
-          </g>
-          <g class="bi-red" filter="url(#bi-glow)">
-            <path d="M -160 360 C 140 130, 390 -40, 665 -5 C 940 30, 1200 310, 1570 830" fill="none" stroke="url(#bi-red)" stroke-width="58" opacity=".9"/>
-            <path d="M -160 360 C 140 130, 390 -40, 665 -5 C 940 30, 1200 310, 1570 830" fill="none" stroke="#e21327" stroke-width="16" opacity=".85"/>
-            <path d="M -160 360 C 140 130, 390 -40, 665 -5 C 940 30, 1200 310, 1570 830" fill="none" stroke="#ffc9cf" stroke-width="4" opacity=".75"/>
-            <path d="M -160 360 C 140 130, 390 -40, 665 -5 C 940 30, 1200 310, 1570 830" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".55"/>
-            <path d="M -150 420 C 160 190, 415 30, 690 65 C 965 100, 1215 360, 1585 880" fill="none" stroke="#8a0a16" stroke-width="10" opacity=".55"/>
-            <path d="M -140 470 C 175 245, 430 90, 705 125 C 980 160, 1225 400, 1590 910" fill="none" stroke="#5c0710" stroke-width="6" opacity=".45"/>
-          </g>
-          <g class="bi-flares">
-            <ellipse cx="640" cy="42" rx="90" ry="52" fill="url(#bi-flare)" opacity=".55"/>
-            <ellipse cx="1000" cy="165" rx="56" ry="34" fill="url(#bi-flare)" opacity=".35"/>
-            <ellipse cx="860" cy="92" rx="40" ry="24" fill="url(#bi-flare)" opacity=".3"/>
-          </g>
-          <path class="bi-glint" d="M -160 425 C 150 185, 390 15, 660 50 C 930 85, 1190 365, 1560 875" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 410" opacity=".55"/>
-        </g>
-      </g>
-    </svg>
+    <!-- Ribbon film, pre-rendered once so the intro is two GPU-composited
+         images instead of thousands of blurred SVG pixels repainted per frame -->
+    <div class="bi-ribbons-wrap">
+      <img class="bi-layer bi-layer-base" src="public/images/intro-base-720.jpg"
+           srcset="public/images/intro-base-720.jpg 720w, public/images/intro-base-1440.jpg 1440w"
+           sizes="100vw" alt="" width="1440" height="810" decoding="async" fetchpriority="high">
+      <img class="bi-layer bi-layer-red" src="public/images/intro-red-720.webp"
+           srcset="public/images/intro-red-720.webp 720w, public/images/intro-red-1440.webp 1440w"
+           sizes="100vw" alt="" width="1440" height="810" decoding="async" fetchpriority="high">
+    </div>
     <div class="bi-vignette"></div>
   </div>
 

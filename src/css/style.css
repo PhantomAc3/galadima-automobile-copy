@@ -363,23 +363,19 @@ footer p{font-size:.94rem}
 @supports(height:100svh){.bi-runway .hero{height:100svh;min-height:100svh}}
 .bi-track{height:150vh;background:#050506}
 .brand-intro .bi-fx{position:absolute;inset:0}
-.brand-intro .bi-ribbons{position:absolute;inset:0;width:100%;height:100%;display:block}
 .brand-intro .bi-vignette{position:absolute;inset:0;background:
   radial-gradient(120% 90% at 62% 34%,transparent 38%,rgba(5,5,6,.55) 78%,rgba(5,5,6,.92) 100%),
   linear-gradient(180deg,rgba(5,5,6,.45) 0%,transparent 22%,transparent 70%,rgba(5,5,6,.75) 100%)}
 
-/* Part A: seamless ribbon loops - every keyframe closes on its start */
-.bi-drift-a{animation:biDriftA 8s ease-in-out infinite}
-@keyframes biDriftA{0%,100%{transform:translate(0,0)}50%{transform:translate(-16px,12px)}}
-.bi-drift-b{animation:biDriftB 8s ease-in-out infinite}
-@keyframes biDriftB{0%,100%{transform:translate(0,0)}50%{transform:translate(12px,-9px)}}
-.bi-red{animation:biRedPulse 6.5s ease-in-out infinite}
-@keyframes biRedPulse{0%,100%{opacity:.8;transform:translate(0,0)}50%{opacity:1;transform:translate(-8px,5px)}}
-.bi-flares{animation:biFlarePulse 5.5s ease-in-out infinite}
-@keyframes biFlarePulse{0%,100%{opacity:.5}50%{opacity:1}}
-.bi-glint{animation:biGlint 8s linear infinite}
-@keyframes biGlint{to{stroke-dashoffset:-480}}
-.bi-ribbons-wrap{transition:opacity 2.2s ease}
+/* Part A: the ribbon film. The silver ribbon and its blur were rendered to
+   two static images (with the glow baked in), so the "animation" is a slow
+   GPU transform: no SVG filters, no per-frame repaints on phones. */
+.brand-intro .bi-ribbons-wrap{position:absolute;inset:0;overflow:hidden;transition:opacity 2.2s ease}
+.brand-intro .bi-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);will-change:transform}
+.bi-layer-base{animation:biBreath 26s ease-in-out infinite}
+@keyframes biBreath{0%,100%{transform:scale(1.04) translate3d(0,0,0)}50%{transform:scale(1.085) translate3d(-.8%,.6%,0)}}
+.bi-layer-red{animation:biRedBreath 8.5s ease-in-out infinite}
+@keyframes biRedBreath{0%,100%{opacity:.78;transform:scale(1.04)}50%{opacity:1;transform:scale(1.07)}}
 .brand-intro.revealed .bi-ribbons-wrap{opacity:.48}
 
 /* Part B: official logo stays completely static; only its wrapper fades */
@@ -412,10 +408,18 @@ body.bi-active .wa-float{opacity:0;pointer-events:none;transition:opacity .4s ea
   .bi-tagline::before,.bi-tagline::after{display:none}
 }
 @media (prefers-reduced-motion: reduce){
-  .bi-drift-a,.bi-drift-b,.bi-red,.bi-flares,.bi-glint,.bi-hint{animation:none !important}
+  .bi-layer,.bi-hint{animation:none !important}
   .bi-logo{opacity:1 !important;transform:none !important;transition:none !important}
   .bi-tagline{opacity:1 !important;transition:none !important}
   .bi-ribbons-wrap{opacity:.5 !important}
+}
+
+/* Phones and small tablets: the hero is pinned for only half a screen
+   (instead of 1.5 screens), so the whole brand sequence completes in one
+   natural swipe and normal scrolling resumes immediately. */
+@media (max-width:900px){
+  .bi-track{height:55vh;height:55svh}
+  body.bi-active{overscroll-behavior-y:contain}
 }
 
 /* The intro dissolves upward; the hero rises and fades in behind it as you scroll. */

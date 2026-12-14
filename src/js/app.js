@@ -726,11 +726,20 @@ function initBrandIntro() {
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function smooth(v) { return v * v * (3 - 2 * v); }
   function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
-  function scrubDistance() {
+
+  /* Scroll distance the intro completes over. Measured once per resize
+     instead of inside the scroll handler: reading scrollHeight/offsetHeight
+     every frame forces a fresh layout and is a classic source of phone jank. */
+  var track = document.querySelector(".bi-track");
+  var narrow = window.matchMedia("(max-width: 900px)");
+  var distance = 1;
+  var lastH = window.innerHeight;
+  function measure() {
+    /* The scrub distance is exactly the runway height (55svh on phones,
+       150vh on larger screens); clamped to the scrollable range. */
     var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    var track = document.querySelector(".bi-track");
     var want = track ? track.offsetHeight : window.innerHeight * 0.8;
-    return Math.max(1, Math.min(want, maxScroll));
+    distance = Math.max(1, Math.min(want, maxScroll));
   }
 
   /* The hero write-up reveal is time-smoothed so it always plays, even when a
@@ -748,10 +757,13 @@ function initBrandIntro() {
     if (heroRaf === null) heroRaf = window.requestAnimationFrame(heroTick);
   }
 
+  var done = false, ticking = false;
   function update() {
-    var D = scrubDistance();
-    var t = clamp(window.scrollY / D, 0, 1);
-    /* Staged exit across the 1.5-page track:
+    ticking = false;
+    var t = clamp(window.scrollY / distance, 0, 1);
+    /* Once fully revealed, do no per-frame work at all. */
+    if (done && t >= 1) return;
+    /* Staged exit:
        1) emblem, logo and ribbon film lift away upward,
        2) a plain black beat,
        3) the hero rises into view and stays readable. */
@@ -775,13 +787,32 @@ function initBrandIntro() {
     }
     intro.style.visibility = t >= 1 ? "hidden" : "visible";
     document.body.classList.toggle("bi-active", t < 1);
+    done = t >= 1;
+  }
+  /* One update per animation frame, no matter how many scroll events fire. */
+  function schedule() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
   }
 
-  window.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
-  window.addEventListener("resize", update);
-  if (skip) skip.addEventListener("click", function () {
-    window.scrollTo({ top: scrubDistance(), behavior: "smooth" });
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", function () {
+    var h = window.innerHeight;
+    /* Ignore the small height change when a phone's URL bar hides/shows:
+       re-measuring there would make the reveal jump mid-swipe. */
+    if (narrow.matches && Math.abs(h - lastH) < 120) return;
+    lastH = h;
+    measure();
+    done = false;
+    schedule();
   });
+  window.addEventListener("load", function () { measure(); schedule(); });
+  if (skip) skip.addEventListener("click", function () {
+    done = false;
+    window.scrollTo({ top: distance + 1, behavior: reduced ? "auto" : "smooth" });
+  });
+  measure();
   update();
 }
 
