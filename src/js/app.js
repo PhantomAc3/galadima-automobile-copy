@@ -728,17 +728,21 @@ function initBrandIntro() {
   function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
   function scrubDistance() {
     var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    return Math.max(1, Math.min(window.innerHeight * 0.8, maxScroll));
+    var track = document.querySelector(".bi-track");
+    var want = track ? track.offsetHeight : window.innerHeight * 0.8;
+    return Math.max(1, Math.min(want, maxScroll));
   }
 
   function update() {
     var D = scrubDistance();
     var t = clamp(window.scrollY / D, 0, 1);
-    /* Staged exit: 1) emblem, logo and ribbon film lift away upward,
-       2) a plain black beat, 3) the hero rises in to its resting place. */
-    var exit = smooth(seg(t, 0, .55));
-    var dark = smooth(seg(t, .55, .72));
-    var hero = smooth(seg(t, .7, 1));
+    /* Staged exit across the 1.5-page track:
+       1) emblem, logo and ribbon film lift away upward,
+       2) a plain black beat,
+       3) the hero rises into view and stays readable. */
+    var exit = smooth(seg(t, 0, .45));
+    var dark = smooth(seg(t, .45, .55));
+    var hero = smooth(seg(t, .55, .85));
     if (fx) {
       fx.style.opacity = String(1 - exit);
       fx.style.transform = "translateY(" + (-14 * exit) + "%)";
